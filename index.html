@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 | NTK Creations</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fallback dark theme if css/style.css path does not match */
+        body {
+            background: #050505;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+        .celebration {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+
+    <button id="musicBtn" type="button" onclick="toggleMusic()">🎵 PLAY MUSIC</button>
+
+    <audio id="bgMusic" loop preload="metadata">
+        <source src="celebration.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <main class="home" id="home">
+        <p class="tagline">✦ A NEW BEGINNING ✦</p>
+        <h1>HAPPY NEW <span>2027</span></h1>
+
+        <p class="intro">
+            May this New Year bring endless happiness,
+            beautiful memories, success and new opportunities
+            into your life. ✨
+        </p>
+
+        <div class="countdown" aria-label="Countdown to 2027">
+            <div><strong id="days">00</strong><small>DAYS</small></div>
+            <div><strong id="hours">00</strong><small>HOURS</small></div>
+            <div><strong id="minutes">00</strong><small>MINUTES</small></div>
+            <div><strong id="seconds">00</strong><small>SECONDS</small></div>
+        </div>
+
+        <label for="nameInput">✧ Enter your name for a special wish ✧</label>
+        <input id="nameInput" type="text" placeholder="Enter your name" autocomplete="name">
+
+        <div>
+            <button class="wishBtn" type="button" onclick="openWish()">OPEN YOUR SPECIAL WISH ✨</button>
+            <button class="celebrateBtn" type="button" onclick="celebrate()">🎆 CELEBRATE</button>
+        </div>
+
+        <footer>
+            CREATED WITH PASSION<br>
+            DESIGNED &amp; DEVELOPED BY NTK<br>
+            © 2027 | NTK CREATIONS
+        </footer>
+    </main>
+
+    <section class="celebration" id="celebration">
+        <p class="tagline">✦ A SPECIAL MOMENT FOR YOU ✦</p>
+        <h1>HAPPY NEW YEAR</h1>
+        <h2 class="year">2027</h2>
+
+        <h2 class="golden-name" id="celebrationName">FRIEND</h2>
+
+        <div class="wishCard">
+            May your life sparkle like fireworks,<br>
+            shine like stars and be filled with<br>
+            endless happiness! ✨<br><br>
+            May all your dreams come true.
+        </div>
+
+        <p>✨ A SPECIAL WISH FROM ✨</p>
+        <h2>NTK CREATIONS</h2>
+
+        <button type="button" onclick="goHome()">← BACK TO HOME</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

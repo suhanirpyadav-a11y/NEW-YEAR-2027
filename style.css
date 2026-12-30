@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.home,
+.celebration {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    padding: 72px 15px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.tagline {
+    color: #ffd700;
+    letter-spacing: 5px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 75px);
+}
+
+h1 span,
+.year {
+    display: block;
+    color: #ffd700;
+    font-size: 1.5em;
+    text-shadow: 0 0 25px #ffae00;
+}
+
+.intro {
+    color: #ccc;
+    line-height: 1.8;
+    max-width: 620px;
+}
+
+.countdown {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.countdown div {
+    background: #171717;
+    border: 1px solid #c99b32;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 75px;
+}
+
+.countdown strong,
+.countdown small {
+    display: block;
+}
+
+.countdown strong {
+    font-size: 28px;
+    color: #ffd700;
+}
+
+.countdown small {
+    margin-top: 7px;
+    color: #bbb;
+}
+
+input {
+    padding: 14px;
+    width: min(300px, 90%);
+    border: 1px solid #ffd700;
+    border-radius: 8px;
+    background: #171717;
+    color: white;
+    text-align: center;
+    outline: none;
+}
+
+input:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.35);
+}
+
+button {
+    padding: 13px 24px;
+    border: 1px solid #ffd700;
+    border-radius: 30px;
+    background: transparent;
+    color: #ffd700;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+button:hover,
+button:focus-visible {
+    background: #ffd700;
+    color: black;
+    outline: none;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.celebrateBtn {
+    background: #ffd700;
+    color: black;
+}
+
+#musicBtn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    background: rgba(5, 5, 5, 0.85);
+}
+
+#musicBtn:hover,
+#musicBtn:focus-visible {
+    background: #ffd700;
+    color: black;
+}
+
+footer {
+    color: #999;
+    line-height: 2;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.celebration {
+    display: none;
+}
+
+.golden-name {
+    font-size: clamp(25px, 5.5vw, 48px);
+    font-weight: 900;
+    color: #fff2b0;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 12px #ffd700, 0 0 35px #ffae00;
+    animation: goldenGlow 1.2s infinite alternate;
+}
+
+@keyframes goldenGlow {
+    to {
+        transform: scale(1.04);
+        text-shadow: 0 0 25px white, 0 0 55px #ffd700, 0 0 90px orange;
+    }
+}
+
+.wishCard {
+    padding: 25px;
+    border: 1px solid #ffd700;
+    border-radius: 15px;
+    background: #15110b;
+    line-height: 1.8;
+    box-shadow: 0 0 30px #9b6d18;
+    max-width: 450px;
+    width: 95%;
+}
+
+/* Flying Balloons */
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    width: 45px;
+    height: 58px;
+    border-radius: 50% 50% 45% 45%;
+    z-index: 15;
+    pointer-events: none;
+    animation: balloonFly linear forwards;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.6);
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid currentColor;
+}
+
+@keyframes balloonFly {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-55vh) rotate(10deg);
+    }
+    100% {
+        transform: translateY(-125vh) rotate(-10deg);
+        opacity: 0;
+    }
+}
